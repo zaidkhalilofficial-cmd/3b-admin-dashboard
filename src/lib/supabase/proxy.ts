@@ -23,10 +23,12 @@ export async function updateSession(request: NextRequest) {
     },
   );
 
-  // getUser() validates the token with Supabase; don't use getSession() here.
+  // getClaims() refreshes an expired session and verifies the JWT signature locally
+  // (no Auth round trip with asymmetric signing keys). Don't use getSession() here.
   let user = null;
   try {
-    ({ data: { user } } = await supabase.auth.getUser());
+    const { data } = await supabase.auth.getClaims();
+    user = data?.claims ?? null;
   } catch {
     // Supabase unreachable (e.g. temp URL): treat as signed out.
   }
