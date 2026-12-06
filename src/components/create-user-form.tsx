@@ -10,7 +10,7 @@ const input =
 export function CreateUserForm() {
   const [state, action, pending] = useActionState(createUser, undefined);
   return (
-    <form action={action} className="space-y-3 rounded-xl border border-border bg-surface p-4">
+    <form action={action} className="space-y-3 rounded-xl border border-border bg-surface p-4 shadow-card">
       <h2 className="font-medium">Create user</h2>
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
         <input name="full_name" placeholder="Full name" required className={input} />

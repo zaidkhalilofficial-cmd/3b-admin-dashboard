@@ -11,7 +11,7 @@ export function AuthForm() {
 
   return (
     <main className="flex min-h-screen items-center justify-center p-4">
-      <form action={action} className="w-full max-w-sm space-y-4 rounded-xl border border-border bg-surface p-6 shadow-sm">
+      <form action={action} className="w-full max-w-sm space-y-4 rounded-xl border border-border bg-surface p-6 shadow-card shadow-sm">
         <h1 className="text-xl font-semibold">Sign in</h1>
         <label className="block space-y-1 text-sm">
           <span>Email</span>
