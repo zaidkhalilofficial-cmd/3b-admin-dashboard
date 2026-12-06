@@ -14,8 +14,13 @@ export const getProfile = cache(async (): Promise<Profile | null> => {
 
 /** Use in server components/actions. Redirects if signed out or lacking the role. */
 export async function requireRole(allowed?: Role[]): Promise<Profile> {
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) redirect("/login");
   const profile = await getProfile();
-  if (!profile) redirect("/login");
+  // Signed in but no readable profile: show an error. Redirecting to /login would loop,
+  // because the proxy sends signed-in users away from /login.
+  if (!profile) throw new Error("Your profile could not be loaded.");
   if (allowed && !allowed.includes(profile.role)) redirect("/dashboard");
   return profile;
 }
