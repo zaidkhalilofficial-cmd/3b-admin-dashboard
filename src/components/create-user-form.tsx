@@ -5,14 +5,14 @@ import { createUser } from "@/app/actions";
 import { ROLES } from "@/lib/roles";
 
 const input =
-  "rounded-md border border-border bg-surface px-3 py-2 text-sm";
+  "min-w-0 rounded-md border border-border bg-surface px-3 py-2 text-sm";
 
 export function CreateUserForm() {
   const [state, action, pending] = useActionState(createUser, undefined);
   return (
     <form action={action} className="space-y-3 rounded-xl border border-border bg-surface p-4 shadow-card">
       <h2 className="font-medium">Create user</h2>
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
         <input name="full_name" placeholder="Full name" required className={input} />
         <input name="email" type="email" placeholder="Email" required className={input} />
         <input name="password" type="text" placeholder="Password (min 8)" required minLength={8} autoComplete="off" className={input} />

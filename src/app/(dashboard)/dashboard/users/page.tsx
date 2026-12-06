@@ -14,15 +14,16 @@ export default async function UsersPage() {
     <div className="space-y-4">
       <h1 className="text-2xl font-semibold">Users</h1>
       <CreateUserForm />
-      <table className="w-full text-left text-sm">
+      <div className="overflow-x-auto">
+      <table className="w-full min-w-[36rem] text-left text-sm">
         <thead className="border-b border-border text-text-secondary">
-          <tr><th className="py-2">Name</th><th>Email</th><th>Role</th></tr>
+          <tr><th className="py-2 pr-4">Name</th><th className="pr-4">Email</th><th>Role</th></tr>
         </thead>
         <tbody>
           {users.map((u) => (
             <tr key={u.id} className="border-b border-border">
-              <td className="py-2">{u.full_name ?? "—"}</td>
-              <td>{u.email}</td>
+              <td className="py-2 pr-4">{u.full_name ?? "—"}</td>
+              <td className="pr-4">{u.email}</td>
               <td>
                 {u.id === me.id ? (
                   <span className="uppercase text-text-secondary">{u.role} (you)</span>
@@ -40,6 +41,7 @@ export default async function UsersPage() {
           ))}
         </tbody>
       </table>
+      </div>
     </div>
   );
 }

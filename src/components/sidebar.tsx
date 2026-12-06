@@ -1,8 +1,9 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LayoutDashboard, LogOut, ShieldCheck, Users, UsersRound, type LucideIcon } from "lucide-react";
+import { LayoutDashboard, LogOut, Menu, ShieldCheck, Users, UsersRound, X, type LucideIcon } from "lucide-react";
 import { logout } from "@/app/actions";
 import type { Role } from "@/lib/roles";
 
@@ -25,9 +26,50 @@ function initials(name: string) {
 export function Sidebar({ name, email, role }: { name: string | null; email: string; role: Role }) {
   const pathname = usePathname();
   const display = name ?? email;
+  const [open, setOpen] = useState(false);
+
+  // Close the mobile drawer with Escape and lock page scroll while it is open.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    document.addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+    };
+  }, [open]);
 
   return (
-    <aside className="sticky top-0 z-10 flex h-screen w-64 shrink-0 flex-col bg-surface shadow-sidebar">
+    <>
+      {/* Mobile top bar */}
+      <header className="sticky top-0 z-30 flex items-center gap-3 border-b border-border bg-surface px-4 py-3 lg:hidden">
+        <button
+          onClick={() => setOpen(true)}
+          aria-label="Open menu"
+          aria-expanded={open}
+          className="-ml-2 rounded-lg p-2 text-text-secondary hover:bg-background hover:text-text-primary"
+        >
+          <Menu className="size-5" />
+        </button>
+        <div className="flex size-8 items-center justify-center rounded-lg bg-gradient-to-br from-primary to-blue-700 text-white">
+          <ShieldCheck className="size-4" strokeWidth={2.25} />
+        </div>
+        <p className="text-[15px] font-semibold text-text-primary">3B Dashboard</p>
+      </header>
+
+      {/* Mobile backdrop */}
+      <div
+        onClick={() => setOpen(false)}
+        aria-hidden="true"
+        className={`fixed inset-0 z-40 bg-slate-900/40 transition-opacity lg:hidden ${open ? "opacity-100" : "pointer-events-none opacity-0"}`}
+      />
+
+    <aside
+      className={`fixed inset-y-0 left-0 z-50 flex h-dvh w-64 shrink-0 flex-col bg-surface shadow-sidebar transition-transform duration-200 lg:sticky lg:top-0 lg:z-10 lg:h-screen lg:translate-x-0 ${
+        open ? "translate-x-0" : "-translate-x-full"
+      }`}
+    >
       {/* Brand */}
       <div className="flex items-center gap-3 px-6 py-6">
         <div className="flex size-9 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-blue-700 text-white shadow-md shadow-primary/30">
@@ -37,6 +79,13 @@ export function Sidebar({ name, email, role }: { name: string | null; email: str
           <p className="text-[15px] font-semibold text-text-primary">3B Dashboard</p>
           <p className="text-xs text-text-secondary">Workspace</p>
         </div>
+        <button
+          onClick={() => setOpen(false)}
+          aria-label="Close menu"
+          className="ml-auto rounded-lg p-2 text-text-secondary hover:bg-background lg:hidden"
+        >
+          <X className="size-5" />
+        </button>
       </div>
 
       {/* Navigation */}
@@ -49,6 +98,7 @@ export function Sidebar({ name, email, role }: { name: string | null; email: str
               <li key={href}>
                 <Link
                   href={href}
+                  onClick={() => setOpen(false)}
                   aria-current={active ? "page" : undefined}
                   className={`group relative flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition-colors ${
                     active
@@ -90,5 +140,6 @@ export function Sidebar({ name, email, role }: { name: string | null; email: str
         </div>
       </div>
     </aside>
+    </>
   );
 }
